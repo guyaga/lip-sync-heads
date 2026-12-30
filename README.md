@@ -14,11 +14,11 @@
 - **Time:** setup once, 5-10 minutes (about 2 GB). For a 10-20 second video: 1-6 minutes to render, 1-2 minutes for the paid clips.
 - **Hebrew:** works. Claude writes a pronunciation next to each Hebrew line, because Hebrew is written without vowels.
 - **Works with:** ai-voice-audio, gemini-tts, cartesia-hebrew-tts (to make the recording), ultimate-subs-maker (subtitles), ai-video-titles, h3-lipsync (one real-looking person from a photo).
-- **Install:** Members: copy the install prompt from the skill's page at guyaga.club. Or by hand: `git clone https://github.com/guyaga/10d10s-bonus-lip-sync-heads ~/.claude/skills/lip-sync-heads`
+- **Install:** Members: copy the install prompt from the skill's page at guyaga.club. Or by hand: `git clone https://github.com/guyaga/lip-sync-heads ~/.claude/skills/lip-sync-heads`
 
 ## Install: paste this into Claude Code
 ```
-Install the lip-sync-heads skill from https://github.com/guyaga/10d10s-bonus-lip-sync-heads by cloning it to
+Install the lip-sync-heads skill from https://github.com/guyaga/lip-sync-heads by cloning it to
 ~/.claude/skills/lip-sync-heads (or run git pull there if it already exists). Then check that Python 3.10+, ffmpeg
 and Blender 4.2+ are installed and help me install what is missing, run
 python ~/.claude/skills/lip-sync-heads/scripts/heads.py setup (about 2 GB, 5-10 minutes),
