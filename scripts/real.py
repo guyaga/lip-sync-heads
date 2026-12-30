@@ -83,6 +83,12 @@ If any neck or throat is visible, or a head looks like a different person from t
 LIGHT: soft, even daylight from the front left, a gentle shadow on the far cheek, no coloured light.
 REALISM: an unretouched photograph on a real camera, 85mm lens. Visible pores, uneven skin tone, individual hairs, real moisture on lips and teeth, small natural asymmetries. Hair, make-up, tattoos and jewellery are identical in all three heads and on the same side of the face.
 NEGATIVE: no neck, no throat, no shoulders, no body, no clothing, no fourth head, no hands, no text, no lettering, no logos, no frame lines, no airbrushed or plastic skin, no gore, no cut or wound, no doll or mannequin look."""
+def shave(p):
+    """The image model adds a moustache to most men, even when told "clean-shaven"; a moustache hides the upper lip. Say it again, in capitals, unless facial hair was asked for."""
+    t = (p.get('who', '') + ' ' + p.get('style', '')).lower()
+    return '' if any(w in t for w in ('beard', 'moustache', 'mustache', 'goatee', 'stubble on the face')) else '\nNO MOUSTACHE AND NO BEARD: the skin between the nose and the upper lip, and the chin, are completely clean-shaven and bare.'
+
+
 FIX = """Edit image 1, a face reference sheet with three floating heads of one invented person. Change only this, on all three heads: {fix}
 KEEP EVERYTHING ELSE IDENTICAL: the face and identity, skin, eyes, hair, jewellery, make-up, the size, position, angles and expressions of the three heads, the right head's wide open mouth with its teeth and tongue, the soft daylight and the plain grey backdrop.
 NEGATIVE: no neck, no fourth head, no shoulders, no clothes, no changed face, no text, no logos, no plastic skin."""
@@ -135,7 +141,7 @@ def faces(only, go, again, fix=None):
             jobs.append((EDIT, dict(size='2K', aspect_ratio='16:9', output_format='png', image_urls=[upload(out)], prompt=FIX.format(fix=fix)), out)); continue
         if out.exists() and not again: continue
         if not p.get('who') or not p.get('style'): die(f"character {c}: fill in \"person\": who, style, look, pronoun and background_name in project.json, then run \"heads.py perform\" again.")
-        jobs.append((FACE, dict(size='2K', aspect_ratio='16:9', background='opaque', output_format='png', prompt=SHEET.format(who=p['who'], style=p['style'])), out))
+        jobs.append((FACE, dict(size='2K', aspect_ratio='16:9', background='opaque', output_format='png', prompt=SHEET.format(who=p['who'], style=p['style']) + shave(p)), out))
     if not go: estimate(f'{len(jobs)} face picture(s)', len(jobs) * (price(EDIT if fix else FACE, 'output') + (price(EDIT, 'input') if fix else 0))); return
     run(jobs, P.get('budget_usd'))
 

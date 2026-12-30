@@ -89,6 +89,8 @@ These clips look real, so the people have to be **invented**. Do not make a real
 - **One real-looking person from their own photo**, talking for longer: that is `h3-lipsync` (Happy Wan). This skill is for several invented heads, songs, raps and stylised clips, and for the free grey 3D version.
 - **Hebrew subtitles** on the finished video: `ultimate-subs-maker`. Titles and motion on top: `ai-video-titles`.
 
-A tested example, December 2026: three Hebrew lines (9 seconds, a stock Hebrew voice), three heads. Setup 10 minutes, `listen` 6 seconds, `render` 1.5 minutes, faces $0.12 with one repair, three clips $2.11, `backdrop rays` 2.5 minutes. Total $2.23.
+Tested in December 2026:
+- **Hebrew speech:** three lines (9 seconds, a stock Hebrew voice), three heads. Setup 10 minutes, `listen` 6 seconds, `render` 1.5 minutes, faces $0.12, three clips $2.11, one clip remade for $0.70 to close the lips (see `references/photoreal.md`), `backdrop rays` 2.5 minutes.
+- **English rap with music:** an 18-second song made with ElevenLabs music, four lines, three heads, loop. `listen` with voice separation 1 minute 50, every closure shut on the first try, faces $0.11, three clips $2.46, `backdrop kaleido`. A video check (Gemini) heard all four lines word for word; the loop seam on the face is no bigger than a normal frame step.
 
 Part of Sparta by Guyaga (https://guyaga.club). If you copy or adapt this skill, keep this credit.
