@@ -27,9 +27,9 @@ def join(kind, out, scale=False):
     for h in J['heads']:
         a, p = h['start'], h['part']; wrap = N - a if J['loop'] and a + p > N else None
         for k, (s, e, pos) in enumerate([(0, p, a)] if wrap is None else [(0, wrap, a), (wrap, p, 0)]):
-            q = f"build/clips/_{kind}{h['n']}_{k}.mp4"; ffmpeg('-i', f"build/clips/{kind}{h['n']}.mp4", '-vf', f'fps={FPS},scale={W}:{H},trim=start_frame={s}:end_frame={e},setpts=PTS-STARTPTS', '-an', *X264, '-crf', 13, q); parts.append((pos, Path(q).name))
+            q = f"build/clips/_{kind}{h['n']}_{k}.mp4"; ffmpeg('-i', f"build/clips/{kind}{h['n']}.mp4", '-vf', f'fps={FPS},scale={W}:{H},trim=start_frame={s}:end_frame={e},setpts=PTS-STARTPTS', '-r', FPS, '-an', *X264, '-crf', 13, q); parts.append((pos, Path(q).name))
     Path('build/clips/list.txt').write_text(''.join(f"file '{q}'\n" for _, q in sorted(parts)))
-    ffmpeg('-f', 'concat', '-safe', 0, '-i', 'build/clips/list.txt', '-i', 'build/cut.wav', '-map', '0:v', '-map', '1:a', '-vf', 'scale=1080:1920:flags=lanczos,unsharp=5:5:0.35,setsar=1' if scale else 'null', '-af', level(), *X264, '-crf', 16, '-c:a', 'aac', '-b:a', '256k', '-t', f'{N / FPS:.4f}', '-movflags', '+faststart', out)
+    ffmpeg('-f', 'concat', '-safe', 0, '-i', 'build/clips/list.txt', '-i', 'build/cut.wav', '-map', '0:v', '-map', '1:a', '-vf', 'scale=1080:1920:flags=lanczos,unsharp=5:5:0.35,setsar=1' if scale else 'null', '-af', level(), '-r', FPS, *X264, '-crf', 16, '-c:a', 'aac', '-b:a', '256k', '-t', f'{N / FPS:.4f}', '-movflags', '+faststart', out)
     if frames_of(out) != N: die(f'{out} has {frames_of(out)} frames, expected {N}.')
     print(f'{out}: {N / FPS:.2f} s, {N} frames')
 

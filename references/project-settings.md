@@ -14,7 +14,7 @@ After any change run `perform` again, then `render`. Changing `audio`, `lyrics`,
 | `start`, `end` | seconds in the recording, to override the section that was found |
 | `loop` | `true` for a reel that repeats: whole bars, and the last head flows into the first. `false` for speech |
 | `bpm` | override the measured tempo |
-| `language` | `en-us`, `en-gb`, `es`, `fr-fr`, `de`, `it`, `pt-br`, `ru` and other eSpeak codes |
+| `language` | `en-us`, `en-gb`, `es`, `fr-fr`, `de`, `it`, `pt-br`, `ru`, `he` and other eSpeak codes. For Hebrew use `he` and a pronunciation on every line |
 | `say_language` | how pronunciations after `\|\|` are read: `simple` (default, see below) or an eSpeak language code |
 
 ### Pronunciations

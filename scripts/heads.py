@@ -27,7 +27,9 @@ DEFAULT = {'audio': 'voice.wav', 'lyrics': 'lyrics.txt', 'music': True, 'deliver
 def new(kind):
     if kind not in ('rap', 'sing', 'speak'): die('say what kind of voice it is: "new rap", "new sing" or "new speak".')
     if Path('project.json').exists(): die('project.json is already here.')
-    a = next((p.name for e in ('wav', 'mp3', 'm4a', 'flac', 'ogg', 'mp4') for p in sorted(Path('.').glob(f'*.{e}'))), 'voice.wav'); d = {**DEFAULT, 'audio': a}; n = 1
+    found = [p.name for e in ('wav', 'mp3', 'm4a', 'flac', 'ogg', 'mp4') for p in sorted(Path('.').glob(f'*.{e}'))]
+    if len(found) > 1: die('more than one recording here (' + ', '.join(found) + '). Leave only the one to use, or move the others to a sub-folder, then run "new" again.')
+    a = found[0] if found else 'voice.wav'; d = {**DEFAULT, 'audio': a}; n = 1
     if Path('lyrics.txt').exists():
         from listen import read_lyrics
         n = len(read_lyrics('lyrics.txt'))

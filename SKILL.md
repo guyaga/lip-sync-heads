@@ -77,6 +77,18 @@ These clips look real, so the people have to be **invented**. Do not make a real
 
 ## Good to know
 
-- Works for English and most European languages by setting `"language"`. Hebrew and Arabic need a pronunciation next to each line, because they are written without vowels; `references/project-settings.md` shows how. Go through the preview extra carefully with a native speaker.
+- Works for English and most European languages by setting `"language"`. Hebrew and Arabic are written without vowels, so every line needs a pronunciation after `||` (`references/project-settings.md` shows the spelling). **Write it yourself** from the Hebrew, the way the recording really says it; never ask the person to. Set `"language": "he"`. In a Hebrew test a match of 0.6 to 0.85 per line came out right; below 0.15 the words or the pronunciation are wrong. Go through the preview with a native speaker.
+- Only one recording may sit in the project folder when you run `new`; it stops and names them if there are more.
 - With `"loop": true` the opening head also closes the video, so a repeating reel has no visible seam.
 - Muse needs clips of at least 4 seconds. Shorter parts are extended on purpose and trimmed afterwards, so the paid seconds are more than the length of the video.
+
+## With the other Sparta skills
+
+- **No recording yet:** the best is the person's own phone recording. Otherwise make it with `ai-voice-audio` (ElevenLabs Eleven v4 with a native Hebrew voice from the Voice Library, saved as WAV, with its free polish step), `gemini-tts` (free) or `cartesia-hebrew-tts`. One voice per line, a short pause between lines.
+- **The Pika key** may already be set for the video pack as the user environment variable `PIKA_API_KEY`; the scripts read it before looking for `.env`.
+- **One real-looking person from their own photo**, talking for longer: that is `h3-lipsync` (Happy Wan). This skill is for several invented heads, songs, raps and stylised clips, and for the free grey 3D version.
+- **Hebrew subtitles** on the finished video: `ultimate-subs-maker`. Titles and motion on top: `ai-video-titles`.
+
+A tested example, December 2026: three Hebrew lines (9 seconds, a stock Hebrew voice), three heads. Setup 10 minutes, `listen` 6 seconds, `render` 1.5 minutes, faces $0.12 with one repair, three clips $2.11, `backdrop rays` 2.5 minutes. Total $2.23.
+
+Part of Sparta by Guyaga (https://guyaga.club). If you copy or adapt this skill, keep this credit.
