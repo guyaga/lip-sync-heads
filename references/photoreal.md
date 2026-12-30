@@ -28,7 +28,7 @@ First watch the grey clip of that head (`build/clips/greyN.mp4`). If the mistake
 | Problem | What to do |
 |---|---|
 | lips drift near the end | add to `extra` in that person's settings: "Keep matching the grey head's mouth right to the last frame; never hold a rounded, pouting mouth." |
-| the lips stay open where the grey lips close (`real_lips.jpg`) | add to `extra`: "Copy the grey head's mouth exactly, frame by frame: every time the grey lips press together, the lips press fully together too, with no gap. Keep matching right to the last frame." Then `perform` and `clips N --again --yes`. Fixed two open closures in one try in a December 2026 test. |
+| the lips stay open where the grey lips close (`real_lips.jpg`) | add to `extra`: "Copy the grey head's mouth exactly, frame by frame: every time the grey lips press together, the lips press fully together too, with no gap. Keep matching right to the last frame." Then `perform` and `clips N --again --yes`. In December 2026 tests this fixed the open closures in one try, twice; the sentence is now part of every clip prompt, so it is rarely needed. |
 | too much or too little acting | change `expression` or `moods`, then `perform`, `render N`, `clips N --again --yes` |
 | hair cut off | raise `framing` to 0.27, then `perform`, `render`, `clips` again |
 | a neck or shoulders appear | the face sheet has a neck; fix it there |

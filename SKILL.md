@@ -84,6 +84,7 @@ These clips look real, so the people have to be **invented**. Do not make a real
 
 ## With the other Sparta skills
 
+- **Give each head its own voice.** One narrator reading every line across several faces looks flat; in a test it was the weakest result. For speech, record or generate a different voice per character. Songs and raps with music work best, in Hebrew too (`ai-voice-audio` music can sing exact Hebrew lyrics; check the words with a transcript before `listen`).
 - **No recording yet:** the best is the person's own phone recording. Otherwise make it with `ai-voice-audio` (ElevenLabs Eleven v4 with a native Hebrew voice from the Voice Library, saved as WAV, with its free polish step), `gemini-tts` (free) or `cartesia-hebrew-tts`. One voice per line, a short pause between lines.
 - **The Pika key** may already be set for the video pack as the user environment variable `PIKA_API_KEY`; the scripts read it before looking for `.env`.
 - **One real-looking person from their own photo**, talking for longer: that is `h3-lipsync` (Happy Wan). This skill is for several invented heads, songs, raps and stylised clips, and for the free grey 3D version.
@@ -91,6 +92,7 @@ These clips look real, so the people have to be **invented**. Do not make a real
 
 Tested in December 2026:
 - **Hebrew speech:** three lines (9 seconds, a stock Hebrew voice), three heads. Setup 10 minutes, `listen` 6 seconds, `render` 1.5 minutes, faces $0.12, three clips $2.11, one clip remade for $0.70 to close the lips (see `references/photoreal.md`), `backdrop rays` 2.5 minutes.
+- **Hebrew rap with music:** a 20-second song made with ElevenLabs music, sung word for word (checked with Scribe), four lines, three heads, no loop. Faces $0.08 (no moustache on either man), four clips $2.80, one remade for $0.70, `backdrop tunnel`.
 - **English rap with music:** an 18-second song made with ElevenLabs music, four lines, three heads, loop. `listen` with voice separation 1 minute 50, every closure shut on the first try, faces $0.11, three clips $2.46, `backdrop kaleido`. A video check (Gemini) heard all four lines word for word; the loop seam on the face is no bigger than a normal frame step.
 
 Part of Sparta by Guyaga (https://guyaga.club). If you copy or adapt this skill, keep this credit.

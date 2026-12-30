@@ -104,7 +104,7 @@ The grey head in @Video1 is the {g} in @Image1. @Image1 shows the same {g} from 
 
 Only {hs} head is in the picture. It floats in the air and ends cleanly under the jaw, with no neck and empty space below it. The background is one flat, plain, solid {col}, the same colour as in @Video1, edge to edge.
 
-The mouth is the focus of this clip. {S} {verb} the vocal of @Video1 in exact lip sync, with clear, crisp pronunciation: {hs} lips press fully shut on every P, B and M, go round on "oh" and "oo" sounds, spread wide on "ee" sounds, and {hs} jaw drops on the loud words.{shut} Keep matching the grey head's mouth frame by frame right to the end of the clip.
+The mouth is the focus of this clip. {S} {verb} the vocal of @Video1 in exact lip sync, with clear, crisp pronunciation: {hs} lips press fully shut on every P, B and M, go round on "oh" and "oo" sounds, spread wide on "ee" sounds, and {hs} jaw drops on the loud words.{shut} Every time the grey lips press together, {hs} lips press fully together too, with no gap. Keep matching the grey head's mouth frame by frame right to the end of the clip.
 
 {hs.capitalize()} expressions follow the grey head in @Video1 at the same strength, no bigger and no smaller: {mood}. They show in the brows, eyes and cheeks and never bend the mouth shapes. In between, {S.lower()} is {be}.
 
