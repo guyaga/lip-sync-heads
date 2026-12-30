@@ -7,7 +7,7 @@ W, H = 1080, 1920
 rgb = lambda h: np.array([int(h.lstrip('#')[i:i + 2], 16) for i in (0, 2, 4)], np.float32) / 255
 
 
-def key(im):
+def _key(im):
     """Matte for one 8-bit BGR frame on a flat colour: (alpha 0..1, clean foreground 0..1). Only colour joined to the picture's edge is removed, so skin or lips of a similar colour stay."""
     f = im.astype(np.float32) / 255; h, w = f.shape[:2]; b = np.concatenate([f[:60].reshape(-1, 3), f[-60:].reshape(-1, 3), f[:, :24].reshape(-1, 3), f[:, -24:].reshape(-1, 3)]); bg = np.median(b, 0)
     lab = cv2.cvtColor(cv2.GaussianBlur(f, (0, 0), .6), cv2.COLOR_BGR2LAB); L0 = cv2.cvtColor(bg.reshape(1, 1, 3).astype(np.float32), cv2.COLOR_BGR2LAB)[0, 0]; q = lab - L0; d = np.sqrt((.55 * q[..., 0]) ** 2 + q[..., 1] ** 2 + q[..., 2] ** 2)
@@ -18,6 +18,25 @@ def key(im):
     a = cv2.GaussianBlur(a, (0, 0), .7); a = np.where(core > 0, 1, np.clip((a - .06) / .9, 0, 1)); e = np.maximum(a, .12)[..., None]; fg = np.clip((f - (1 - a[..., None]) * bg) / e, 0, 1); fg = np.where(a[..., None] > .985, f, fg)
     c = cv2.erode(core, np.ones((3, 3), np.uint8)).astype(np.float32); wt = cv2.GaussianBlur(c, (0, 0), 5)[..., None] + 1e-4; near_c = cv2.GaussianBlur(f * c[..., None], (0, 0), 5) / wt; band = ((c < .5) & (a > 0))[..., None]      # video compression smears the old background into the outline: borrow the colour from just inside
     y = lambda q: q @ np.array([.114, .587, .299], np.float32); fix = np.clip(near_c * ((y(fg) + .02) / (y(near_c) + .02))[..., None], 0, 1); sp = np.clip(1 - np.abs(cv2.cvtColor(fg.astype(np.float32), cv2.COLOR_BGR2LAB)[..., 1:] - L0[1:]).sum(-1) / 90, 0, 1)[..., None]; return a, np.where(band & (wt > .02), fg * (1 - sp) + fix * sp, fg).astype(np.float32)
+
+
+def key(im):
+    """_key plus a hair-edge pass: near the outline, a pixel is only as solid as its distance from the background colour allows, measured against the hair or skin just inside it, and the background tint is taken out of what stays."""
+    a, fg = _key(im); f = im.astype(np.float32) / 255
+    b = np.concatenate([f[:60].reshape(-1, 3), f[-60:].reshape(-1, 3), f[:, :24].reshape(-1, 3), f[:, -24:].reshape(-1, 3)]); bg = np.median(b, 0)
+    lab = lambda x: cv2.cvtColor(x.astype(np.float32), cv2.COLOR_BGR2LAB); L0 = lab(bg.reshape(1, 1, 3))[0, 0]
+    dist = lambda q: np.sqrt((.55 * (q[..., 0] - L0[0])) ** 2 + (q[..., 1] - L0[1]) ** 2 + (q[..., 2] - L0[2]) ** 2)
+    d = dist(lab(cv2.GaussianBlur(f, (0, 0), .6))); solid = (a > .98).astype(np.uint8); deep = cv2.erode(solid, np.ones((61, 61), np.uint8)) > 0
+    inner = (cv2.erode(solid, np.ones((5, 5), np.uint8)) > 0) & (d > 28); inner = inner.astype(np.float32)          # hair and skin, not the background seen through curls
+    band = (cv2.dilate((a < .02).astype(np.uint8), np.ones((61, 61), np.uint8)) > 0) & (a > .02) & ~deep
+    if not band.any(): return a, fg
+    wt = cv2.GaussianBlur(inner, (0, 0), 9) + 1e-4; nf = cv2.GaussianBlur(f * inner[..., None], (0, 0), 9) / wt[..., None]          # the hair or skin colour just inside
+    D = np.maximum(dist(lab(nf)), 18); ar = np.clip((d - 6) / (D - 6), 0, 1)
+    a2 = np.where(band & (wt > .02), np.minimum(a, cv2.GaussianBlur(ar, (0, 0), .8)), a); e = np.maximum(a2, .15)[..., None]
+    fg2 = np.clip((f - (1 - a2[..., None]) * bg) / e, 0, 1)
+    u = L0[1:] / (np.linalg.norm(L0[1:]) + 1e-6); F = lab(fg2); N = lab(nf); pf = F[..., 1:] @ u; pn = N[..., 1:] @ u; over = np.maximum(pf - np.maximum(pn, 0), 0)
+    F[..., 1:] -= over[..., None] * u; fg2 = np.clip(cv2.cvtColor(F, cv2.COLOR_LAB2BGR), 0, 1)                                     # no more background colour than the hair itself has
+    m = (band & (wt > .02))[..., None]; return a2.astype(np.float32), np.where(m, fg2, fg).astype(np.float32)
 
 
 def palette(main, accent=None):
