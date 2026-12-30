@@ -46,6 +46,8 @@ Then edit `project.json` **before** `listen`, because the recording settings are
 
 Read the table it prints. A `match` below 0.15 on a line means the words in `lyrics.txt` are not what is said; correct the words, since nothing later can repair that. In a long song it finds the section by itself; set `"search": [from, to]` in seconds if the same words appear more than once.
 
+Then `python S check`: the shared Sparta voice check, the recording against `lyrics.txt` (the text before `||`). It is the same check in every Sparta skill that speaks (`scripts/voicecheck/`, details in `VOICE-CHECK.md` there; it runs the `ai-voice-audio` copy when that one is newer). It listens back (ElevenLabs Scribe v3, or Gemini with only `GEMINI_API_KEY`), shows a table `line | wrote | heard | problem | fix`, retakes only the failing lines (2 rounds at most), and saves the spelling that fixed a word to `~/.voice-check/pronunciation.json`, so it comes out right next time. Rows marked (listen) pass but need one listen (two readings, stress). Add a spelling by hand with `vc.mjs say "word=spelling"`; keep a flagged take the user listened to with `vc.mjs accept --audio <file>`. Not Hebrew: `--lang en` still catches wrong, missing and extra words. Cost: under $0.01 for a 45 s film. Speech (`speak`) is checked for words and pauses, and `clips --yes` refuses a speech recording that did not pass; songs and raps are checked for the words only and are not blocked. A recording made with a voice skill is best fixed there (its check retakes only the failing line).
+
 ### 4: perform
 
 It must report `all closures are shut` and a best fit at `+0` (or 1 frame off). Otherwise go back to `listen`. Changing faces, moods, colours or energy only needs `perform` again.

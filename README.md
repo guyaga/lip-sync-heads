@@ -14,6 +14,7 @@
 - **Time:** setup once, 5-10 minutes (about 2 GB). For a 10-20 second video: 1-6 minutes to render, 1-2 minutes for the paid clips.
 - **Hebrew:** works. Claude writes a pronunciation next to each Hebrew line, because Hebrew is written without vowels.
 - **Works with:** ai-voice-audio, gemini-tts, cartesia-hebrew-tts (to make the recording), ultimate-subs-maker (subtitles), ai-video-titles, h3-lipsync (one real-looking person from a photo).
+- **Voice check:** before the paid photoreal clips, the voice is heard back and compared with the script (the shared Sparta voice check): a table of written / heard / fix, retakes of only the failing lines, and fixes saved to your pronunciation list for next time. Uses your ElevenLabs key (Scribe) or your Gemini key, under $0.01 a film.
 - **Install:** Members: copy the install prompt from the skill's page at guyaga.club. Or by hand: `git clone https://github.com/guyaga/lip-sync-heads ~/.claude/skills/lip-sync-heads`
 
 ## Install: paste this into Claude Code

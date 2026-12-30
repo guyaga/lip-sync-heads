@@ -6,6 +6,7 @@ Run inside the project folder:
   heads.py new rap|sing|speak         make project.json with defaults for that kind of voice
   heads.py cast [ANCESTRY]            picture of 24 numbered 3D faces to choose from
   heads.py listen                     time every sound
+  heads.py check                      the shared voice check: the recording against lyrics.txt (speech: words and pauses; songs: words only)
   heads.py perform                    act it out and check the lips
   heads.py render [CLIP ...]             grey 3D preview -> preview_grey.mp4
   heads.py prompts                    only write the text prompts (for other services)
@@ -44,6 +45,20 @@ def new(kind):
     save_json('project.json', d); print(f'project.json written: {a}, {n} line(s), {len(d["heads"])} head(s). Now edit it, before "listen" (see references/project-settings.md).')
 
 
+def voice_check(P, gate=False):
+    """The shared voice check (scripts/voicecheck/vc.mjs, the same one every Sparta skill that speaks uses)."""
+    import shutil
+    node = shutil.which('node') or die('the voice check needs Node 18+ (nodejs.org)')
+    vc = str(Path(__file__).parent / 'voicecheck' / 'vc.mjs')
+    if gate: return subprocess.run([node, vc, 'gate', '--audio', P['audio']]).returncode
+    from listen import read_lyrics
+    Path('build').mkdir(exist_ok=True); s = Path('build/lyrics_check.txt')
+    s.write_text('\n'.join(t for t, _, _ in read_lyrics(P['lyrics'])) + '\n', encoding='utf8')
+    args = [node, vc, 'check', '--script', str(s), '--audio', P['audio'], '--lang', str(P.get('language', 'en'))[:2]]
+    if P.get('delivery') != 'speak': args += ['--min-stop', '0', '--min-comma', '0']   # a song: the words only
+    return subprocess.run(args).returncode
+
+
 def main():
     a = sys.argv[1:]; cmd = a[0] if a else 'help'
     if cmd in ('help', '-h', '--help'): print(__doc__); return
@@ -55,10 +70,16 @@ def main():
     if cmd == 'new': new(a[1] if len(a) > 1 else '')
     elif cmd == 'cast': import cast; cast.main(a[1] if len(a) > 1 else None)
     elif cmd == 'listen': import listen; listen.main()
+    elif cmd == 'check': sys.exit(voice_check(project()))
     elif cmd == 'perform': import perform; perform.main()
     elif cmd == 'render': import render; render.main(only)
     elif cmd == 'backdrop': import backdrop; backdrop.main(next((x for x in a[1:] if not x.startswith('-')), 'kaleido'), 'grey' if '--grey' in a else None)
     elif cmd in ('faces', 'clips', 'prompts', 'finish', 'balance'):
+        if cmd == 'clips' and go and '--skip-voice-check' not in a:
+            P = project()
+            if voice_check(P, gate=True) != 0:
+                if P.get('delivery') == 'speak': die('the recording has not passed the voice check: run "heads.py check" first (fix the line in its voice skill, or "--skip-voice-check" if the person listened and it is right). Nothing was sent.')
+                print('note: the song was not word-checked ("heads.py check"); songs are not blocked.')
         import real
         {'faces': lambda: real.faces(only, go, again, fix), 'clips': lambda: real.clips(only, go, again), 'prompts': real.prompts, 'finish': real.finish, 'balance': lambda: print(real.usd(real.call('GET', '/billing/balance').get('balance_micro_usd', 0)))}[cmd]()
     else: print(__doc__); sys.exit(2)
